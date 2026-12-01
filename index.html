@@ -1299,7 +1299,7 @@ function mostrarListo(enfocar){
   var dia=fmt({weekday:"long",day:"numeric",month:"long",timeZone:z}).format(f).replace(",","");
   $("listo-dia").textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+" · "+fmt({hour:"numeric",minute:"2-digit",hour12:true,timeZone:z}).format(f);
   $("listo-zona").textContent="Hora de "+lugar(z);
-  $("listo-p").textContent="Te escribo por WhatsApp al +"+PAISES[S.pais].d+" "+agrupar(S.tel)+" con la confirmación"+(S.correo?" y te llega la invitación a "+S.correo:"")+". Si no te llega en unos minutos, revisa que los datos estén bien.";
+  $("listo-p").textContent="Te escribo por WhatsApp"+(S.tel?" al +"+PAISES[S.pais].d+" "+agrupar(S.tel):"")+" con la confirmación"+(S.correo?" y te llega la invitación a "+S.correo:"")+". Si no te llega en unos minutos, revisa que los datos estén bien.";
   var iso=function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,"")};
   $("listo-cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Llamada con Lead Master")+
     "&dates="+iso(f)+"/"+iso(new Date(f.getTime()+c.dur*60000))+"&details="+encodeURIComponent("Llamada con Sergio, de Lead Master. Si necesitas mover la hora, escríbele por WhatsApp.");
@@ -1327,6 +1327,36 @@ else{
 function abrirHorariosSinMover(){
   irPaso(2);
   cargarHorarios().then(pintarHorarios,function(){irPaso(1)});
+}
+
+/* Quien vuelve por el enlace de WhatsApp (?l=<lead>, Sergio 1-dic-2026): lo
+   que dejó en el formulario se guarda en el navegador donde lo llenó, y el de
+   Facebook o Instagram no comparte nada con Safari o Chrome. Con el lead del
+   enlace la página lo reconoce en cualquier navegador: le abre el calendario
+   o, si ya tiene su llamada, se la muestra. Sin nombre (solo dejó el número)
+   sigue el formulario. Si el backend no contesta, la página sigue como siempre.
+   El parámetro se quita de la barra para que no quede al compartir la página. */
+var L_ENLACE=null;
+try{
+  var pl=new URLSearchParams(location.search).get("l");
+  if(pl&&/^\d{1,15}\.[0-9a-f]{24}$/.test(pl))L_ENLACE=pl;
+  if(pl!==null&&history.replaceState){var u=new URL(location.href);u.searchParams.delete("l");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
+}catch(e){}
+if(L_ENLACE)retomarDesdeEnlace(L_ENLACE);
+function retomarDesdeEnlace(l){
+  api("/retomar",{lead:l}).then(function(j){
+    /* Otro lead (o ninguno) en este navegador: manda el del enlace. */
+    if(S.lead!==l){
+      S.lead=l;S.tel="";S.correo="";S.r={};S.cita=null;S.nombre="";
+      tel.value="";$("nombre").value="";$("igweb").value="";$("correo").value="";
+      Array.prototype.forEach.call(document.querySelectorAll("#embudo .opt.sel"),function(o){o.classList.remove("sel");o.setAttribute("aria-pressed","false")});
+    }
+    if(j.nombre&&!S.nombre){S.nombre=j.nombre;$("nombre").value=j.nombre}
+    if(j.cita){S.cita={inicio:j.cita.inicio,zona:j.cita.zona,dur:j.cita.duracionMin||30};guardar();mostrarListo(false);return}
+    S.cita=null;guardar();
+    if(S.nombre)abrirHorarios();
+    else{irPaso(1);mostrar(0,false)}
+  },function(){});
 }
 
 /* El botón "Agendar mi llamada" del cierre lleva al formulario y deja el cursor en el nombre. */
