@@ -303,6 +303,7 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
   border:1px solid var(--border-strong);font-size:17px;outline:0;transition:border-color .2s,box-shadow .2s;
 }
 .campo::placeholder{color:var(--faint)}
+textarea.campo{height:auto;min-height:104px;padding:13px 16px;line-height:1.45;resize:vertical;font:inherit;font-size:16px}
 .campo:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .hint{color:var(--muted);font-size:13.5px;margin-top:10px}
 .hint.sm{color:var(--faint);font-size:12.5px;margin-top:6px}
@@ -398,6 +399,7 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
 
 /* Listo */
 .listo{text-align:center;padding:14px 0 6px}
+.listo:focus-visible{outline:0}/* recibe el foco al aparecer (lectores de pantalla), sin el anillo */
 .listo .check{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;margin:0 auto 18px;background:rgba(67,217,160,.14);color:var(--ok)}
 .listo .check svg{width:28px;height:28px}
 .listo h2{font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.15}
@@ -513,7 +515,7 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
       <!-- Paso 1: una pregunta a la vez -->
       <div class="inner" id="paso1">
         <h2>Empecemos por tus datos</h2>
-        <div class="barra"><div><i id="barra"></i></div><span id="cuenta">0 de 7</span></div>
+        <div class="barra"><div><i id="barra"></i></div><span id="cuenta">0 de 8</span></div>
 
         <form class="q" data-q="nombre" novalidate>
           <label for="nombre">¿Cómo te llamas? <em>*</em></label>
@@ -545,13 +547,32 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
         <div class="q" data-q="leads_mes" hidden>
           <p class="pregunta" id="q-leads">¿Cuántos leads manejan al mes? <em class="accent">*</em></p>
           <div class="opts" role="group" aria-labelledby="q-leads">
-            <button class="opt" type="button">Menos de 100</button>
+            <button class="opt" type="button">Menos de 50</button>
+            <button class="opt" type="button">50 a 100</button>
             <button class="opt" type="button">100 a 500</button>
             <button class="opt" type="button">500 a 1.000</button>
             <button class="opt" type="button">Más de 1.000</button>
           </div>
           <div class="acciones"><button class="atras" type="button" data-atras>← Atrás</button></div>
         </div>
+
+        <!-- Solo si contestó «Menos de 50» (Sergio 5-dic-2026). Con menos de
+             MIN_LEADS_AGENDAR no se le deja agendar: sale #pocos. -->
+        <form class="q" data-q="leads_exactos" novalidate hidden>
+          <label for="lexactos">Ya que manejas menos de 50 leads al mes, cuéntanos: ¿cuántos tienes más o menos? <em>*</em></label>
+          <input class="campo" id="lexactos" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 30" maxlength="7">
+          <p class="hint">El número aproximado de leads que te llegan en un mes.</p>
+          <p class="err" role="alert"></p>
+          <div class="acciones"><button class="btn" type="submit">Continuar →</button><button class="atras" type="button" data-atras>← Atrás</button></div>
+        </form>
+
+        <!-- Solo «Menos de 50» que sí puede agendar (Sergio 5-dic-2026: «al grano, capciosa»). -->
+        <form class="q" data-q="por_que" novalidate hidden>
+          <label for="porque">Lead Master funciona mejor en inmobiliarias con más de 100 leads al mes. ¿Por qué te interesa conocerlo y cómo crees que te va a ayudar? <em>*</em></label>
+          <textarea class="campo" id="porque" rows="3" maxlength="600" placeholder="En una o dos frases"></textarea>
+          <p class="err" role="alert"></p>
+          <div class="acciones"><button class="btn" type="submit">Continuar →</button><button class="atras" type="button" data-atras>← Atrás</button></div>
+        </form>
 
         <div class="q" data-q="asesores" hidden>
           <p class="pregunta" id="q-ases">¿Cuántos asesores tiene tu equipo? <em class="accent">*</em></p>
@@ -574,6 +595,16 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
             <button class="opt" type="button">Marketing</button>
             <button class="opt" type="button">Asesor</button>
             <button class="opt" type="button">Operaciones</button>
+          </div>
+          <div class="acciones"><button class="atras" type="button" data-atras>← Atrás</button></div>
+        </div>
+
+        <!-- A todos (Sergio 5-dic-2026): si puede decidir o necesita a alguien más. -->
+        <div class="q" data-q="decision" hidden>
+          <p class="pregunta" id="q-decision">Si Lead Master es lo que buscas y te ayuda a vender más y a tener el control de tu equipo, ¿puedes tomar la decisión de avanzar o necesitas a alguien más? <em class="accent">*</em></p>
+          <div class="opts" role="group" aria-labelledby="q-decision">
+            <button class="opt" type="button">Lo puedo decidir yo</button>
+            <button class="opt" type="button">Necesito a alguien más</button>
           </div>
           <div class="acciones"><button class="atras" type="button" data-atras>← Atrás</button></div>
         </div>
@@ -614,6 +645,13 @@ h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.035em}
         <p id="listo-p"></p>
         <a class="cal" id="listo-cal" target="_blank" rel="noopener">Agregar a Google Calendar</a>
         <a class="cal" href="/gracias/">Ver el video antes de la llamada →</a>
+      </div>
+
+      <!-- No agenda: escribió menos de MIN_LEADS_AGENDAR leads al mes (Sergio 5-dic-2026:
+           «si la persona pone 5, no lo debe dejar agendar»). Lo que dejó ya quedó en el sistema. -->
+      <div class="inner listo" id="pocos" hidden tabindex="-1">
+        <h2 id="pocos-h">Gracias por tu interés</h2>
+        <p id="pocos-p"></p>
       </div>
 
       <noscript>
@@ -917,12 +955,17 @@ function paisInicial(){
 }
 
 /* ═══ 3 · Estado del formulario (se guarda para retomar si recarga) ═══════ */
-/* Primero el nombre y luego el WhatsApp (Sergio 17-nov-2026). */
-var ORDEN=["nombre","telefono","leads_mes","asesores","rol","instagram_web","correo"];
-var S={pais:paisInicial(),tel:"",nombre:"",correo:"",r:{},lead:null,q:0,cita:null};
+/* Primero el nombre y luego el WhatsApp (Sergio 17-nov-2026). Desde el 5-dic-2026,
+   quien maneja «Menos de 50» leads al mes escribe cuántos: con menos de
+   MIN_LEADS_AGENDAR no agenda (el backend usa el mismo número,
+   MIN_LEADS_PARA_AGENDAR en tracker_v1, textos.ts); con más, dice por qué le
+   interesa. A todos se les pregunta si toman la decisión. */
+var TODAS=["nombre","telefono","leads_mes","leads_exactos","por_que","asesores","rol","decision","instagram_web","correo"];
+var POCOS="Menos de 50",MIN_LEADS_AGENDAR=20;
+var S={pais:paisInicial(),tel:"",nombre:"",correo:"",r:{},lead:null,q:"nombre",cita:null};
 try{
   var g=JSON.parse(localStorage.getItem(CLAVE)||"null");
-  if(g&&g.t&&Date.now()-g.t<7*864e5&&PAISES[g.pais]){S.pais=g.pais;S.tel=g.tel||"";S.nombre=g.nombre||"";S.correo=g.correo||"";S.r=g.r||{};S.lead=g.lead||null;S.q=g.q||0;S.cita=g.cita||null}
+  if(g&&g.t&&Date.now()-g.t<7*864e5&&PAISES[g.pais]){S.pais=g.pais;S.tel=g.tel||"";S.nombre=g.nombre||"";S.correo=g.correo||"";S.r=g.r||{};S.lead=g.lead||null;S.q=typeof g.q==="string"?g.q:(["nombre","telefono","leads_mes","asesores","rol","instagram_web","correo"][g.q]||"nombre");/* antes del 5-dic el paso era un número */S.cita=g.cita||null}
 }catch(e){}
 function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({t:Date.now(),pais:S.pais,tel:S.tel,nombre:S.nombre,correo:S.correo,r:S.r,lead:S.lead,q:S.q,cita:S.cita}))}catch(e){}}
 
@@ -1079,33 +1122,47 @@ tel.addEventListener("input",function(){
 });
 
 /* ═══ 6 · Paso 1: una pregunta a la vez ═══════════════════════════════════ */
-var paso1=$("paso1"),paso2=$("paso2"),listo=$("listo");
+var paso1=$("paso1"),paso2=$("paso2"),listo=$("listo"),pocos=$("pocos");
 var bloques={};
 Array.prototype.forEach.call(paso1.querySelectorAll("[data-q]"),function(el){bloques[el.getAttribute("data-q")]=el});
 
-function contestadas(){
-  var n=0;
-  if(S.lead||S.tel)n++;
-  if(S.nombre)n++;
-  ["leads_mes","asesores","rol","instagram_web"].forEach(function(k){if(S.r[k])n++});
-  if(S.correo)n++;
-  return n;
+/* Con «Menos de 50» y un número por debajo del mínimo no agenda. */
+function puedeAgendar(){
+  var n=S.r.leads_exactos;
+  return !(S.r.leads_mes===POCOS&&n!=null&&n!==""&&+n<MIN_LEADS_AGENDAR);
+}
+/* Las preguntas que le tocan, según lo que lleva contestado. */
+function orden(){
+  return TODAS.filter(function(k){
+    if(k==="leads_exactos")return S.r.leads_mes===POCOS;
+    if(k==="por_que")return S.r.leads_mes===POCOS&&puedeAgendar();
+    return true;
+  });
+}
+function siguiente(k){var o=orden();return o[Math.min(o.length-1,o.indexOf(k)+1)]}
+function anterior(k){var o=orden();return o[Math.max(0,o.indexOf(k)-1)]}
+function contestada(k){
+  if(k==="nombre")return !!S.nombre;
+  if(k==="telefono")return !!(S.lead||S.tel);
+  if(k==="correo")return !!S.correo;
+  return !!S.r[k];
 }
 function progreso(){
-  var n=contestadas();
-  $("cuenta").textContent=n+" de "+ORDEN.length;
-  $("barra").style.width=Math.max(6,Math.round(n*100/ORDEN.length))+"%";
+  var o=orden(),n=o.filter(contestada).length;
+  $("cuenta").textContent=n+" de "+o.length;
+  $("barra").style.width=Math.max(6,Math.round(n*100/o.length))+"%";
 }
-function mostrar(i,enfocar){
-  S.q=i;guardar();
-  ORDEN.forEach(function(k,j){bloques[k].hidden=j!==i});
+function mostrar(k,enfocar){
+  if(!bloques[k])k="nombre";
+  S.q=k;guardar();
+  Object.keys(bloques).forEach(function(x){bloques[x].hidden=x!==k});
   progreso();
-  if(enfocar){var c=bloques[ORDEN[i]].querySelector("input:not(.hp),.opt");if(c)c.focus({preventScroll:true})}
+  if(enfocar){var c=bloques[k].querySelector("input:not(.hp),textarea,.opt");if(c)c.focus({preventScroll:true})}
 }
 function irPaso(n){
-  paso1.hidden=n!==1;paso2.hidden=n!==2;listo.hidden=n!==3;
+  paso1.hidden=n!==1;paso2.hidden=n!==2;listo.hidden=n!==3;pocos.hidden=n!==4;
   $("pa1").classList.toggle("on",n===1);$("pa1").classList.toggle("ok",n>=2);$("pa2").classList.toggle("on",n>=2);
-  document.querySelector(".pasos").hidden=n===3;
+  document.querySelector(".pasos").hidden=n>=3;
 }
 
 /* El lead se crea al dejar el WhatsApp. Si esa petición falla por red, se
@@ -1145,10 +1202,10 @@ bloques.telefono.addEventListener("submit",function(e){
   /* Se avanza de una; el número se guarda mientras tanto. Si el servidor lo
      rechaza (número imposible), se vuelve aquí con el motivo. */
   asegurarLead().then(function(){enSegundoPlano(enviarDatos())},function(err){
-    if(err.delVisitante){mostrar(ORDEN.indexOf("telefono"),true);errTel.textContent=err.message}
+    if(err.delVisitante){mostrar("telefono",true);errTel.textContent=err.message}
   });
   cargarHorarios();
-  mostrar(ORDEN.indexOf("telefono")+1,true);
+  mostrar(siguiente("telefono"),true);
 });
 
 bloques.nombre.addEventListener("submit",function(e){
@@ -1158,17 +1215,45 @@ bloques.nombre.addEventListener("submit",function(e){
   err.textContent="";S.nombre=v;guardar();
   /* Todavía no hay lead (el WhatsApp va después): el nombre sale junto con él. */
   if(S.lead)enSegundoPlano(enviarDatos());
-  mostrar(ORDEN.indexOf("nombre")+1,true);
+  mostrar(siguiente("nombre"),true);
 });
 
-["leads_mes","asesores","rol"].forEach(function(k){
+var OPCIONES=["leads_mes","asesores","rol","decision"];
+OPCIONES.forEach(function(k){
   bloques[k].addEventListener("click",function(e){
     var b=e.target.closest(".opt");if(!b)return;
     Array.prototype.forEach.call(bloques[k].querySelectorAll(".opt"),function(o){o.classList.toggle("sel",o===b);o.setAttribute("aria-pressed",o===b?"true":"false")});
-    S.r[k]=b.textContent.trim();guardar();
+    S.r[k]=b.textContent.trim();
+    /* Cambió a otra opción: el número y el porqué de «Menos de 50» ya no van (el backend también los borra). */
+    if(k==="leads_mes"&&S.r.leads_mes!==POCOS){delete S.r.leads_exactos;delete S.r.por_que;$("lexactos").value="";$("porque").value=""}
+    guardar();
     enSegundoPlano(enviarDatos());
-    setTimeout(function(){mostrar(ORDEN.indexOf(k)+1,true)},170);
+    setTimeout(function(){mostrar(siguiente(k),true)},170);
   });
+});
+
+/* El número aproximado de leads (solo «Menos de 50»). Con menos del mínimo
+   termina aquí: lo que dejó ya quedó en el sistema y no ve el calendario. */
+bloques.leads_exactos.addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=$("lexactos"),err=bloques.leads_exactos.querySelector(".err");
+  var m=/\d[\d.]*/.exec(inp.value),n=m?parseInt(m[0].replace(/\./g,""),10):NaN;
+  if(!(n>=0)){err.textContent="Escribe el número aproximado de leads que te llegan al mes.";inp.focus();return}
+  err.textContent="";S.r.leads_exactos=String(n);inp.value=String(n);
+  if(!puedeAgendar()){delete S.r.por_que;$("porque").value=""}
+  guardar();
+  enSegundoPlano(enviarDatos());
+  if(!puedeAgendar()){mostrarPocos(true);return}
+  mostrar(siguiente("leads_exactos"),true);
+});
+
+bloques.por_que.addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=$("porque"),v=inp.value.replace(/\s+/g," ").trim(),err=bloques.por_que.querySelector(".err");
+  if(v.length<5){err.textContent="Cuéntanos en una o dos frases por qué te interesa.";inp.focus();return}
+  err.textContent="";S.r.por_que=v;guardar();
+  enSegundoPlano(enviarDatos());
+  mostrar(siguiente("por_que"),true);
 });
 
 bloques.instagram_web.addEventListener("submit",function(e){
@@ -1177,7 +1262,7 @@ bloques.instagram_web.addEventListener("submit",function(e){
   if(v.length<3){err.textContent="Escribe el Instagram o la página web de tu inmobiliaria.";inp.focus();return}
   err.textContent="";S.r.instagram_web=v;guardar();
   enSegundoPlano(enviarDatos());
-  mostrar(ORDEN.indexOf("correo"),true);
+  mostrar(siguiente("instagram_web"),true);
 });
 
 /* El correo va al contacto de GHL antes de reservar (el botón Agendar espera
@@ -1194,9 +1279,9 @@ bloques.correo.addEventListener("submit",function(e){
 });
 
 Array.prototype.forEach.call(paso1.querySelectorAll("[data-atras]"),function(b){
-  b.addEventListener("click",function(){mostrar(Math.max(0,S.q-1),true)});
+  b.addEventListener("click",function(){mostrar(anterior(S.q),true)});
 });
-$("a-datos").addEventListener("click",function(){irPaso(1);mostrar(0,true)});
+$("a-datos").addEventListener("click",function(){irPaso(1);mostrar("nombre",true)});
 
 /* ═══ 7 · Paso 2: día y hora ══════════════════════════════════════════════ */
 var H=null,Hcuando=0,Hpidiendo=null,diaSel=null,horaSel=null;
@@ -1219,6 +1304,7 @@ function cargarHorarios(){
   return Hpidiendo;
 }
 function abrirHorarios(){
+  if(!puedeAgendar()){mostrarPocos(true);return}
   irPaso(2);errRes.textContent="";
   if(!H)cajaH.innerHTML='<div class="cargando">Buscando horarios libres…</div>';
   cargarHorarios().then(pintarHorarios,function(){
@@ -1307,22 +1393,40 @@ function mostrarListo(enfocar){
   if(enfocar){listo.focus({preventScroll:true});var card=$("embudo");if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:"start"})}
 }
 
+/* ═══ 8b · No agenda ══════════════════════════════════════════════════════
+   Escribió menos de MIN_LEADS_AGENDAR leads al mes (Sergio 5-dic-2026): se le
+   agradece sin mostrarle el calendario. Lo que dejó ya está en el sistema. */
+function mostrarPocos(enfocar){
+  var nombre=(S.nombre||"").split(" ")[0],n=S.r.leads_exactos;
+  $("pocos-h").textContent="Gracias por tu interés"+(nombre?", "+nombre:"");
+  $("pocos-p").textContent=(n?"Con unos "+n+" leads al mes":"Con los leads que manejas hoy al mes")+
+    " todavía es pronto para Lead Master: está pensado para inmobiliarias que ya manejan más volumen y necesitan saber qué hace cada asesor con cada lead. Ya guardamos tus datos; cuando tu volumen crezca, aquí estaremos.";
+  irPaso(4);
+  if(enfocar){pocos.focus({preventScroll:true});var card=$("embudo");if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:"start"})}
+}
+
 /* ═══ 9 · Arranque ════════════════════════════════════════════════════════ */
 pintarPais();
 if(S.tel)tel.value=agrupar(S.tel);
 if(S.nombre)$("nombre").value=S.nombre;
+if(S.r.leads_exactos)$("lexactos").value=S.r.leads_exactos;
+if(S.r.por_que)$("porque").value=S.r.por_que;
 if(S.r.instagram_web)$("igweb").value=S.r.instagram_web;
 if(S.correo)$("correo").value=S.correo;
-["leads_mes","asesores","rol"].forEach(function(k){
-  Array.prototype.forEach.call(bloques[k].querySelectorAll(".opt"),function(o){var s=o.textContent.trim()===S.r[k];o.classList.toggle("sel",s);o.setAttribute("aria-pressed",s?"true":"false")});
-});
+function marcarOpciones(){
+  OPCIONES.forEach(function(k){
+    Array.prototype.forEach.call(bloques[k].querySelectorAll(".opt"),function(o){var s=o.textContent.trim()===S.r[k];o.classList.toggle("sel",s);o.setAttribute("aria-pressed",s?"true":"false")});
+  });
+}
+marcarOpciones();
 if(S.cita&&new Date(S.cita.inicio).getTime()>Date.now()){mostrarListo(false)}
+else if(!puedeAgendar()){S.cita=null;mostrarPocos(false)}
 else{
   S.cita=null;
-  /* Retoma en la primera pregunta sin contestar. */
-  var falta=!S.nombre?0:!S.tel?1:!S.r.leads_mes?2:!S.r.asesores?3:!S.r.rol?4:!S.r.instagram_web?5:!S.correo?6:7;
-  if(falta===7){mostrar(6,false);abrirHorariosSinMover()}
-  else mostrar(Math.min(falta,S.q||falta),false);
+  /* Retoma en la primera pregunta sin contestar (o en la que estaba, si volvió atrás). */
+  var o=orden(),falta=o.filter(function(k){return !contestada(k)})[0];
+  if(!falta){mostrar("correo",false);abrirHorariosSinMover()}
+  else{var en=o.indexOf(S.q);mostrar(en>-1&&en<o.indexOf(falta)?S.q:falta,false)}
 }
 function abrirHorariosSinMover(){
   irPaso(2);
@@ -1348,21 +1452,23 @@ function retomarDesdeEnlace(l){
     /* Otro lead (o ninguno) en este navegador: manda el del enlace. */
     if(S.lead!==l){
       S.lead=l;S.tel="";S.correo="";S.r={};S.cita=null;S.nombre="";
-      tel.value="";$("nombre").value="";$("igweb").value="";$("correo").value="";
+      tel.value="";$("nombre").value="";$("lexactos").value="";$("porque").value="";$("igweb").value="";$("correo").value="";
       Array.prototype.forEach.call(document.querySelectorAll("#embudo .opt.sel"),function(o){o.classList.remove("sel");o.setAttribute("aria-pressed","false")});
     }
     if(j.nombre&&!S.nombre){S.nombre=j.nombre;$("nombre").value=j.nombre}
     if(j.cita){S.cita={inicio:j.cita.inicio,zona:j.cita.zona,dur:j.cita.duracionMin||30};guardar();mostrarListo(false);return}
     S.cita=null;guardar();
+    /* Escribió menos del mínimo de leads (5-dic-2026): no se le abre el calendario. */
+    if(j.puedeAgendar===false){mostrarPocos(false);return}
     if(S.nombre)abrirHorarios();
-    else{irPaso(1);mostrar(0,false)}
+    else{irPaso(1);mostrar("nombre",false)}
   },function(){});
 }
 
 /* El botón "Agendar mi llamada" del cierre lleva al formulario y deja el cursor en el nombre. */
 Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"),function(a){
   a.addEventListener("click",function(){
-    if(!paso1.hidden&&S.q===0)setTimeout(function(){$("nombre").focus({preventScroll:true})},650);
+    if(!paso1.hidden&&S.q==="nombre")setTimeout(function(){$("nombre").focus({preventScroll:true})},650);
   });
 });
 
