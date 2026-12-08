@@ -27,6 +27,7 @@ Página de captación de **leadmaster.com.co**: titular, video, formulario para 
 | `videos/` | Los videos alojados aquí (MP4 H.264 + AAC, con el índice al inicio: `-movflags +faststart`). El video de confirmación en dos formatos con el mismo contenido: `confirmacion-llamada.mp4` (vertical 1080×1350, el que el backend manda por WhatsApp desde esta URL) y `confirmacion-llamada-horizontal.mp4` (1920×1080, el de la página de gracias, con su portada `confirmacion-llamada-horizontal.jpg`/`.webp`). Se genera en `nuevo-tracker-fe-v1/scripts/videos-explicativos/confirmacion-llamada`. |
 | `gracias/` | La página de gracias (`/gracias/`): a ella llega la landing al agendar. |
 | `web/` | Otra página, en `/web`. |
+| `demo/` | `/demo` solo lleva a la demo del panel (`login.leadmaster.com.co/demo`); antes daba 404. |
 | `contrataciones/` | Vacante de closer (`/contrataciones`), la que se publica en las bolsas de trabajo de Skool. Se genera desde `tracker_v1` (`src/services/reclutamiento/landing-closers.html.ts`): cambiar los textos o preguntas allá y volver a generar este archivo. El formulario envía a `/contrataciones/postular` del Cerebro, que crea al postulante en la subcuenta Sergio Salazar MKT, pipeline «Reclutamiento Closers». Para saber de qué bolsa llegó cada uno, el enlace lleva `?utm_source=…`. |
 
 ## Cambios frecuentes
