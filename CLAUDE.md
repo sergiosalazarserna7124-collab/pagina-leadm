@@ -56,8 +56,8 @@ Campos:
 - `idTarea`: para cerrar o completar una tarea que ya existe.
 - `seco: true`: dice qué haría sin escribir nada.
 
-Al crear o cerrar una tarea como hecha llega el aviso «✅ Tarea realizada» al grupo de
-WhatsApp del tablero. Si la llamada falla (401, sin red…), dile al usuario que no quedó
-registrada y por qué; no la registres por otra vía.
+Al grupo de WhatsApp del tablero no sale un mensaje por cada tarea: lo hecho llega en el
+resumen del día (6 p. m. de Bogotá). Si la llamada falla (401, sin red…), dile al usuario
+que no quedó registrada y por qué; no la registres por otra vía.
 
 No registres preguntas o explicaciones sin cambios, ni lo que el usuario pida no registrar.
