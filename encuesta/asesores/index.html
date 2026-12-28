@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<!-- Generado desde tracker_v1 (src/services/encuestas): cambiar allá y volver a generar. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo te ha ido con Lead Master?</title>
+<meta name="description" content="Son unos 3 minutos. Queremos saber si el sistema te ayuda en el día a día y qué te estorba. Dilo como es.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<meta property="og:title" content="¿Cómo te ha ido con Lead Master?">
+<meta property="og:description" content="Son unos 3 minutos. Queremos saber si el sistema te ayuda en el día a día y qué te estorba. Dilo como es.">
+<meta property="og:url" content="https://leadmaster.com.co/encuesta/asesores/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22512%22%20y2%3D%22512%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%237C3AED%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2306B6D4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url(%23lg)%22%2F%3E%3Cpath%20d%3D%22M138%20126V376H226L276%20256L322%20326L357%20232%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2248%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22386%22%20cy%3D%22152%22%20r%3D%2238%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22386%22%20cy%3D%22152%22%20r%3D%2216%22%20fill%3D%22%237C3AED%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+:root{--bg:#07090d;--surface:#0d1016;--surface-2:#131722;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.2);--text:#f5f7fa;--muted:#a7b0c0;--accent:#4cc9f0;--accent-soft:rgba(76,201,240,.14);--accent-ink:#04141b;--ok:#43d9a0;--danger:#ff8a93}
+body{background:var(--bg);color:var(--text);min-height:100vh;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--border)}
+header .wrap{display:flex;align-items:center;gap:9px;height:56px;font-weight:700;letter-spacing:-.02em}
+header svg{width:26px;height:26px}
+main.wrap{padding-top:32px;padding-bottom:64px}
+h1{font-size:clamp(27px,6vw,36px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:23px;letter-spacing:-.02em;outline:0}
+.empresa{color:var(--accent);font-weight:600;margin-top:8px}
+.intro{color:var(--muted);max-width:56ch}
+.barra{height:4px;border-radius:4px;background:var(--surface-2);margin:22px 0 24px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.campo{border:0;margin-top:26px;min-width:0}
+.campo label:not(.opcion):not(.num),legend{display:block;font-weight:600;margin-bottom:10px;padding:0}
+.opc{font-weight:400;font-size:14px;color:var(--muted)}
+.ayuda{color:var(--muted);font-size:15px;margin:-4px 0 10px}
+h2+.ayuda{margin:6px 0 0}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:13px 14px}
+textarea{resize:vertical}
+::placeholder{color:#7c8698}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;gap:12px;min-height:50px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.opcion input{width:19px;height:19px;flex:none;accent-color:var(--accent)}
+.opcion:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.escala.larga{grid-template-columns:repeat(11,1fr);gap:6px}
+.num{position:relative;cursor:pointer}
+.num input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.num span{display:grid;place-items:center;height:50px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-variant-numeric:tabular-nums}
+.num input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.num input:focus-visible+span,.opcion:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.puntas{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:6px}
+@media(max-width:520px){.escala.larga{grid-template-columns:repeat(6,1fr)}}
+.falta legend,.falta label:not(.opcion):not(.num){color:var(--danger)}
+.aviso{min-height:24px;margin-top:22px;color:var(--danger);font-size:15px}
+.nav{display:flex;gap:10px;margin-top:8px}
+button{font:inherit;font-weight:650;min-height:52px;padding:0 24px;border-radius:12px;border:1px solid var(--border-strong);background:transparent;color:var(--text);cursor:pointer}
+button.ppal{flex:1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.oculto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.listo{padding:40px 0}
+.listo h1{outline:0}
+.listo p{color:var(--muted);margin-top:12px;max-width:50ch}
+@media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><svg viewBox="0 0 512 512" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><path d="M138 126V376H226L276 256L322 326L357 232" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><circle cx="386" cy="152" r="38" fill="#fff"/><circle cx="386" cy="152" r="16" fill="#7C3AED"/></svg>Lead Master</div></header>
+<main class="wrap">
+<div id="encuesta">
+<h1>¿Cómo te ha ido con Lead Master?</h1>
+<p class="empresa" id="empresa" hidden></p>
+<div class="barra" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<noscript><p class="aviso">Para responder necesitas activar JavaScript.</p></noscript>
+<form id="form" novalidate>
+<section class="paso" aria-label="Tus datos"><p class="intro">Son unos 3 minutos. Queremos saber si el sistema te ayuda en el día a día y qué te estorba. Dilo como es.</p>
+<div class="campo" data-tipo="texto" data-req data-min="2"><label for="f_nombre">Tu nombre</label><input id="f_nombre" name="nombre" type="text" autocomplete="name" maxlength="120"></div>
+<div class="campo" id="campo_empresa" data-tipo="texto" data-req><label for="f_empresa">Empresa</label><input id="f_empresa" name="empresa" type="text" autocomplete="organization" maxlength="120"></div>
+</section>
+<section class="paso" aria-label="Cómo trabajabas antes" hidden><h2 tabindex="-1">Cómo trabajabas antes</h2><fieldset class="campo" data-clave="antes_control" data-tipo="varias" data-req><legend>Antes, ¿cómo llevabas el seguimiento de tus leads?</legend><p class="ayuda">Puedes marcar varias.</p><div class="opciones"><label class="opcion"><input type="checkbox" name="antes_control" value="En mi WhatsApp"><span>En mi WhatsApp</span></label><label class="opcion"><input type="checkbox" name="antes_control" value="En Excel o en una libreta"><span>En Excel o en una libreta</span></label><label class="opcion"><input type="checkbox" name="antes_control" value="En otro sistema"><span>En otro sistema</span></label><label class="opcion"><input type="checkbox" name="antes_control" value="De memoria"><span>De memoria</span></label></div></fieldset>
+<fieldset class="campo" data-clave="antes_claridad" data-tipo="escala" data-req><legend>Antes, ¿qué tan fácil era no perder ningún lead?</legend><div class="escala"><label class="num"><input type="radio" name="antes_claridad" value="1"><span>1</span></label><label class="num"><input type="radio" name="antes_claridad" value="2"><span>2</span></label><label class="num"><input type="radio" name="antes_claridad" value="3"><span>3</span></label><label class="num"><input type="radio" name="antes_claridad" value="4"><span>4</span></label><label class="num"><input type="radio" name="antes_claridad" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy difícil</span><span>Muy fácil</span></div></fieldset></section>
+<section class="paso" aria-label="Cómo trabajas hoy" hidden><h2 tabindex="-1">Cómo trabajas hoy</h2><fieldset class="campo" data-clave="hoy_claridad" data-tipo="escala" data-req><legend>Hoy, ¿qué tan fácil es no perder ningún lead?</legend><div class="escala"><label class="num"><input type="radio" name="hoy_claridad" value="1"><span>1</span></label><label class="num"><input type="radio" name="hoy_claridad" value="2"><span>2</span></label><label class="num"><input type="radio" name="hoy_claridad" value="3"><span>3</span></label><label class="num"><input type="radio" name="hoy_claridad" value="4"><span>4</span></label><label class="num"><input type="radio" name="hoy_claridad" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy difícil</span><span>Muy fácil</span></div></fieldset>
+<fieldset class="campo" data-clave="mejoras" data-tipo="varias" data-req><legend>¿Qué ha mejorado en tu trabajo?</legend><p class="ayuda">Puedes marcar varias.</p><div class="opciones"><label class="opcion"><input type="checkbox" name="mejoras" value="Respondo más rápido"><span>Respondo más rápido</span></label><label class="opcion"><input type="checkbox" name="mejoras" value="Doy mejor seguimiento"><span>Doy mejor seguimiento</span></label><label class="opcion"><input type="checkbox" name="mejoras" value="Agendo más citas"><span>Agendo más citas</span></label><label class="opcion"><input type="checkbox" name="mejoras" value="Tengo todo en un solo lugar"><span>Tengo todo en un solo lugar</span></label><label class="opcion"><input type="checkbox" name="mejoras" value="Pierdo menos tiempo anotando datos"><span>Pierdo menos tiempo anotando datos</span></label><label class="opcion"><input type="checkbox" name="mejoras" value="Nada todavía"><span>Nada todavía</span></label></div></fieldset>
+<fieldset class="campo" data-clave="cierres" data-tipo="una" data-req><legend>¿Has cerrado o apartado algo con leads que te llegaron por el sistema?</legend><div class="opciones"><label class="opcion"><input type="radio" name="cierres" value="Sí"><span>Sí</span></label><label class="opcion"><input type="radio" name="cierres" value="Todavía no, pero tengo negocios en proceso"><span>Todavía no, pero tengo negocios en proceso</span></label><label class="opcion"><input type="radio" name="cierres" value="No"><span>No</span></label></div></fieldset>
+<div class="campo" data-clave="resultado" data-tipo="parrafo"><label for="f_resultado">Cuéntanos un caso en que el sistema te ayudó <span class="opc">opcional</span></label><textarea id="f_resultado" name="resultado" rows="3" maxlength="2000"></textarea></div></section>
+<section class="paso" aria-label="Califícanos" hidden><h2 tabindex="-1">Califícanos</h2><p class="ayuda">1 es muy malo y 5 es excelente.</p><fieldset class="campo" data-clave="nota_instalacion" data-tipo="escala" data-req><legend>La capacitación que recibiste</legend><div class="escala"><label class="num"><input type="radio" name="nota_instalacion" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_instalacion" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_instalacion" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_instalacion" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_instalacion" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset>
+<fieldset class="campo" data-clave="nota_atencion" data-tipo="escala" data-req><legend>La atención cuando tienes una duda o un problema</legend><div class="escala"><label class="num"><input type="radio" name="nota_atencion" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_atencion" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_atencion" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_atencion" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_atencion" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset>
+<fieldset class="campo" data-clave="nota_sistema" data-tipo="escala" data-req><legend>Qué tan fácil es usar el sistema</legend><div class="escala"><label class="num"><input type="radio" name="nota_sistema" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_sistema" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_sistema" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_sistema" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_sistema" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset>
+<fieldset class="campo" data-clave="nota_avisos" data-tipo="escala" data-req><legend>Los avisos de leads nuevos</legend><div class="escala"><label class="num"><input type="radio" name="nota_avisos" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_avisos" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_avisos" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_avisos" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_avisos" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset>
+<fieldset class="campo" data-clave="nota_reparto" data-tipo="escala" data-req><legend>El reparto de los leads</legend><div class="escala"><label class="num"><input type="radio" name="nota_reparto" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_reparto" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_reparto" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_reparto" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_reparto" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset>
+<fieldset class="campo" data-clave="nota_general" data-tipo="escala" data-req><legend>La experiencia en general</legend><div class="escala"><label class="num"><input type="radio" name="nota_general" value="1"><span>1</span></label><label class="num"><input type="radio" name="nota_general" value="2"><span>2</span></label><label class="num"><input type="radio" name="nota_general" value="3"><span>3</span></label><label class="num"><input type="radio" name="nota_general" value="4"><span>4</span></label><label class="num"><input type="radio" name="nota_general" value="5"><span>5</span></label></div><div class="puntas" aria-hidden="true"><span>Muy malo</span><span>Excelente</span></div></fieldset></section>
+<section class="paso" aria-label="Para terminar" hidden><h2 tabindex="-1">Para terminar</h2><fieldset class="campo" data-clave="recomienda" data-tipo="escala" data-req><legend>¿Qué tan probable es que le recomiendes el sistema a otro asesor?</legend><div class="escala larga"><label class="num"><input type="radio" name="recomienda" value="0"><span>0</span></label><label class="num"><input type="radio" name="recomienda" value="1"><span>1</span></label><label class="num"><input type="radio" name="recomienda" value="2"><span>2</span></label><label class="num"><input type="radio" name="recomienda" value="3"><span>3</span></label><label class="num"><input type="radio" name="recomienda" value="4"><span>4</span></label><label class="num"><input type="radio" name="recomienda" value="5"><span>5</span></label><label class="num"><input type="radio" name="recomienda" value="6"><span>6</span></label><label class="num"><input type="radio" name="recomienda" value="7"><span>7</span></label><label class="num"><input type="radio" name="recomienda" value="8"><span>8</span></label><label class="num"><input type="radio" name="recomienda" value="9"><span>9</span></label><label class="num"><input type="radio" name="recomienda" value="10"><span>10</span></label></div><div class="puntas" aria-hidden="true"><span>Nada probable</span><span>Muy probable</span></div></fieldset>
+<div class="campo" data-clave="estorba" data-tipo="parrafo"><label for="f_estorba">¿Qué es lo que más te estorba o te falla? <span class="opc">opcional</span></label><textarea id="f_estorba" name="estorba" rows="3" maxlength="2000"></textarea></div>
+<div class="campo" data-clave="mejorar" data-tipo="parrafo"><label for="f_mejorar">¿Qué le agregarías? <span class="opc">opcional</span></label><textarea id="f_mejorar" name="mejorar" rows="3" maxlength="2000"></textarea></div></section>
+<div class="oculto" aria-hidden="true"><label>Sitio web<input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label></div>
+<p class="aviso" id="aviso" role="alert"></p>
+<div class="nav"><button type="button" id="atras" hidden>Atrás</button><button type="submit" class="ppal" id="seguir">Empezar</button></div>
+</form>
+</div>
+<div class="listo" id="listo" hidden><h1 tabindex="-1">¡Gracias por responder!</h1><p>Ya nos llegó. Vamos a leer cada respuesta para mejorar el sistema y la atención que les damos.</p></div>
+</main>
+<script>
+(function(){
+  var t0=Date.now(),TIPO="asesores",CLIENTES={"inverti":"Inverti Property","remax-mid":"REMAX MID","shark":"Shark Realtors","dk-del-karibe":"DK del Karibe","zibahome":"Zibahome"},NADA="Nada todavía";
+  var $=function(id){return document.getElementById(id)};
+  var form=$('form'),aviso=$('aviso'),seguir=$('seguir'),atras=$('atras'),barra=document.querySelector('.barra');
+  var pasos=[].slice.call(form.querySelectorAll('.paso')),actual=0;
+  var c=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
+  var cliente=Object.prototype.hasOwnProperty.call(CLIENTES,c)?c:'';
+  if(cliente){$('empresa').textContent=CLIENTES[cliente];$('empresa').hidden=false;$('campo_empresa').hidden=true}
+  function valor(campo){
+    var marcados=[].slice.call(campo.querySelectorAll('input:checked')).map(function(i){return i.value});
+    if(campo.dataset.tipo==='varias')return marcados;
+    if(campo.dataset.tipo==='una'||campo.dataset.tipo==='escala')return marcados[0]||'';
+    return campo.querySelector('input,textarea').value.trim();
+  }
+  function pintar(){
+    pasos.forEach(function(p,i){p.hidden=i!==actual});
+    atras.hidden=actual===0;
+    seguir.textContent=actual===0?'Empezar':actual===pasos.length-1?'Enviar respuestas':'Siguiente';
+    var pct=Math.round(actual/pasos.length*100);
+    barra.firstElementChild.style.width=pct+'%';barra.setAttribute('aria-valuenow',pct);
+  }
+  function ir(n){
+    actual=n;aviso.textContent='';pintar();window.scrollTo(0,0);
+    var h=pasos[n].querySelector('h2');if(h)h.focus({preventScroll:true});
+  }
+  function valido(){
+    var primero=null;
+    [].forEach.call(pasos[actual].querySelectorAll('.campo'),function(f){
+      var falta=!f.hidden&&f.hasAttribute('data-req')&&valor(f).length<Number(f.dataset.min||1);
+      f.classList.toggle('falta',falta);
+      if(falta&&!primero)primero=f;
+    });
+    aviso.textContent=primero?'Te falta contestar lo que está en rojo.':'';
+    if(primero){primero.scrollIntoView({block:'center'});primero.querySelector('input,textarea').focus({preventScroll:true})}
+    return !primero;
+  }
+  form.addEventListener('change',function(ev){
+    var f=ev.target.closest('.campo');if(!f)return;
+    if(f.dataset.tipo==='varias'&&ev.target.checked){
+      var esNada=ev.target.value===NADA;
+      [].forEach.call(f.querySelectorAll('input'),function(i){if(i!==ev.target&&(esNada||i.value===NADA))i.checked=false});
+    }
+    if(valor(f).length)f.classList.remove('falta');
+    if(!pasos[actual].querySelector('.falta'))aviso.textContent='';
+  });
+  atras.addEventListener('click',function(){ir(actual-1)});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(seguir.disabled||!valido())return;
+    if(actual<pasos.length-1)return ir(actual+1);
+    var datos={encuesta:TIPO,nombre:form.nombre.value.trim(),respuestas:{},t:String(Date.now()-t0)};
+    if(cliente)datos.cliente=cliente;else datos.empresa=form.empresa.value.trim();
+    if(form.cargo&&form.cargo.value.trim())datos.cargo=form.cargo.value.trim();
+    if(form.sitio_web.value)datos.sitio_web=form.sitio_web.value;
+    [].forEach.call(form.querySelectorAll('[data-clave]'),function(f){var v=valor(f);if(v.length)datos.respuestas[f.dataset.clave]=v});
+    seguir.disabled=true;seguir.textContent='Enviando…';
+    function fallo(m){seguir.disabled=false;pintar();aviso.textContent=m||'No pudimos enviar tu respuesta. Intenta de nuevo en un momento.'}
+    fetch("https://tracker-v1-mhx6.onrender.com/encuestas/responder",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok||!j.ok)return fallo(j.mensaje);
+        $('encuesta').hidden=true;$('listo').hidden=false;window.scrollTo(0,0);$('listo').querySelector('h1').focus();
+      })})
+      .catch(function(){fallo('Sin conexión. Revisa tu internet e intenta de nuevo.')});
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
