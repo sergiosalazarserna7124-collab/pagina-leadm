@@ -28,6 +28,7 @@ Página de captación de **leadmaster.com.co**: titular, video, formulario para 
 | `gracias/` | La página de gracias (`/gracias/`): a ella llega la landing al agendar. |
 | `web/` | Otra página, en `/web`. |
 | `demo/` | `/demo` solo lleva a la demo del panel (`login.leadmaster.com.co/demo`); antes daba 404. |
+| `encuesta/` | Encuestas de satisfacción a clientes: `/encuesta/gerentes/` (gerentes y dueños) y `/encuesta/asesores/`. El enlace de cada cliente lleva `?c=` (`inverti`, `remax-mid`, `shark`, `dk-del-karibe`, `zibahome`, y `prueba` para ensayar) y así la empresa ya sale puesta. Se genera desde `tracker_v1` (`scripts/generar-encuestas.ts`): cambiar las preguntas allá (`src/services/encuestas/preguntas.ts`) y volver a generar. Las respuestas entran a la subcuenta Sergio Salazar MKT como contacto con la etiqueta `encuesta-satisfaccion`, una nota y sus calificaciones en campos. |
 | `contrataciones/` | Vacante de closer (`/contrataciones`), la que se publica en las bolsas de trabajo de Skool. Se genera desde `tracker_v1` (`src/services/reclutamiento/landing-closers.html.ts`): cambiar los textos o preguntas allá y volver a generar este archivo. El formulario envía a `/contrataciones/postular` del Cerebro, que crea al postulante en la subcuenta Sergio Salazar MKT, pipeline «Reclutamiento Closers». Para saber de qué bolsa llegó cada uno, el enlace lleva `?utm_source=…`. |
 
 ## Cambios frecuentes
